@@ -31,154 +31,65 @@ const submitOrder = () => {
 </script>
 
 <template>
-  <main class="page">
-    <section class="card">
-      <div class="page-header">
+  <main class="min-h-screen bg-gradient-to-br from-blue-50 to-pink-50 p-4 text-gray-800">
+    <section class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl p-6">
+      <div class="flex justify-between items-center gap-4 mb-5">
         <div>
-          <p class="eyebrow">Última etapa</p>
-          <h1>Pagamento</h1>
+          <p class="uppercase tracking-widest text-xs font-bold text-pink-600 mb-1">Última etapa</p>
+          <h1 class="text-3xl font-bold text-gray-900">Pagamento</h1>
         </div>
-        <NuxtLink to="/" class="ghost-link">Voltar</NuxtLink>
+        <NuxtLink to="/" class="text-gray-600 hover:text-gray-800 font-bold text-sm">Voltar</NuxtLink>
       </div>
 
-      <div v-if="orderPlaced && lastOrder" class="success-card">
-        <h2>Pedido confirmado!</h2>
-        <p>Seu pedido {{ orderNumber }} foi recebido e será preparado com carinho.</p>
-        <p><strong>Cliente:</strong> {{ lastOrder.name }}</p>
-        <p><strong>Endereço:</strong> {{ lastOrder.address }}</p>
-        <p><strong>Total pago:</strong> R$ {{ lastOrder.total.toFixed(2) }}</p>
-        <NuxtLink to="/" class="primary-btn">Novo pedido</NuxtLink>
+      <div v-if="orderPlaced && lastOrder" class="border border-green-200 bg-green-50 rounded-2xl p-4 grid gap-2">
+        <h2 class="text-xl font-bold text-green-700">Pedido confirmado!</h2>
+        <p class="text-gray-700">Seu pedido {{ orderNumber }} foi recebido e será preparado com carinho.</p>
+        <p class="text-gray-700"><strong>Cliente:</strong> {{ lastOrder.name }}</p>
+        <p class="text-gray-700"><strong>Endereço:</strong> {{ lastOrder.address }}</p>
+        <p class="text-gray-700"><strong>Total pago:</strong> R$ {{ lastOrder.total.toFixed(2) }}</p>
+        <NuxtLink to="/" class="mt-3 bg-purple-600 text-white px-4 py-2 rounded-full text-center text-sm font-semibold hover:bg-purple-700 transition-colors">Novo pedido</NuxtLink>
       </div>
 
-      <form v-else @submit.prevent="submitOrder" class="payment-form">
-        <label>
+      <form v-else @submit.prevent="submitOrder" class="grid gap-4">
+        <label class="grid gap-1 font-semibold">
           Nome
-          <input v-model="form.name" required placeholder="Seu nome" />
+          <input v-model="form.name" required placeholder="Seu nome" class="border border-gray-300 rounded-xl p-3 text-base focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none" />
         </label>
-        <label>
+        <label class="grid gap-1 font-semibold">
           WhatsApp
-          <input v-model="form.phone" required placeholder="(11) 99999-9999" />
+          <input v-model="form.phone" required placeholder="(11) 99999-9999" class="border border-gray-300 rounded-xl p-3 text-base focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none" />
         </label>
-        <label>
+        <label class="grid gap-1 font-semibold">
           Endereço
-          <input v-model="form.address" required placeholder="Rua, número e complemento" />
+          <input v-model="form.address" required placeholder="Rua, número e complemento" class="border border-gray-300 rounded-xl p-3 text-base focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none" />
         </label>
 
-        <label>
+        <label class="grid gap-1 font-semibold">
           Forma de pagamento
-          <select v-model="paymentMethod">
+          <select v-model="paymentMethod" class="border border-gray-300 rounded-xl p-3 text-base focus:ring-2 focus:ring-purple-400 focus:border-transparent outline-none">
             <option value="PIX">PIX</option>
             <option value="Cartão">Cartão</option>
             <option value="Dinheiro">Dinheiro</option>
           </select>
         </label>
 
-        <div class="summary-box">
-          <div class="summary-row">
+        <div class="border border-purple-200 bg-purple-50 rounded-2xl p-4 grid gap-2">
+          <div class="flex justify-between text-gray-700">
             <span>Subtotal</span>
             <strong>R$ {{ subtotal.toFixed(2) }}</strong>
           </div>
-          <div class="summary-row">
+          <div class="flex justify-between text-gray-700">
             <span>Entrega</span>
             <strong>R$ {{ deliveryFee.toFixed(2) }}</strong>
           </div>
-          <div class="summary-row total">
+          <div class="flex justify-between text-lg font-bold text-gray-900 pt-2 border-t border-gray-200">
             <span>Total</span>
             <strong>R$ {{ total.toFixed(2) }}</strong>
           </div>
         </div>
 
-        <button class="primary-btn" type="submit">Confirmar pedido</button>
+        <button class="bg-purple-600 text-white px-4 py-3 rounded-full text-center text-lg font-semibold hover:bg-purple-700 transition-colors" type="submit">Confirmar pedido</button>
       </form>
     </section>
   </main>
 </template>
-
-<style scoped>
-.page {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #eef9ff, #fdf2f8);
-  padding: 24px 16px;
-  color: #1f2937;
-}
-.card {
-  max-width: 860px;
-  margin: 0 auto;
-  background: white;
-  border-radius: 24px;
-  padding: 24px;
-  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
-}
-.page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.eyebrow {
-  margin: 0 0 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.78rem;
-  color: #db2777;
-  font-weight: 700;
-}
-.ghost-link {
-  color: #6b7280;
-  text-decoration: none;
-  font-weight: 700;
-}
-.payment-form {
-  display: grid;
-  gap: 14px;
-}
-label {
-  display: grid;
-  gap: 6px;
-  font-weight: 600;
-}
-input, select {
-  border: 1px solid #d1d5db;
-  border-radius: 12px;
-  padding: 10px 12px;
-  font-size: 1rem;
-}
-.summary-box {
-  border: 1px solid #f3e8ff;
-  background: #fdfbff;
-  border-radius: 16px;
-  padding: 14px;
-  display: grid;
-  gap: 8px;
-}
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-}
-.total {
-  padding-top: 8px;
-  border-top: 1px solid #e5e7eb;
-}
-.primary-btn {
-  display: inline-flex;
-  justify-content: center;
-  width: fit-content;
-  text-decoration: none;
-  border: 0;
-  background: linear-gradient(135deg, #7c3aed, #2563eb);
-  color: white;
-  padding: 10px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 700;
-}
-.success-card {
-  border: 1px solid #dcfce7;
-  background: #f0fdf4;
-  border-radius: 16px;
-  padding: 18px;
-  display: grid;
-  gap: 6px;
-}
-</style>
